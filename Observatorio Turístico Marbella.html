@@ -1435,6 +1435,14 @@ footer a { color: var(--teal); }
       <div class="chart-wrap"><canvas id="chRTALocalidad"></canvas></div>
       <p class="legend-note">Distribución territorial de las VUT dentro del término municipal según campo <code>locality</code> de OpenRTA.</p>
     </section>
+
+    <section>
+      <h2>Registro de la Junta frente a viviendas anunciadas <span class="pill">RTA · INE (VTE)</span></h2>
+      <div id="kpis-vte" class="grid" style="margin-bottom:14px"></div>
+      <div class="chart-wrap"><canvas id="chVTEvsRTA"></canvas></div>
+      <p class="legend-note" id="vte-nota">Cargando datos del INE…</p>
+      <p class="legend-note">Las dos cifras miden cosas distintas. El <b>RTA</b> suma todas las VUT inscritas hasta cada fecha y no resta las que han dejado de alquilarse si nadie pide la baja. El <b>INE</b> cuenta las viviendas que están anunciadas de verdad en Airbnb, Booking y Vrbo en ese momento (estadística experimental <a href="https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&amp;cid=1254736177101&amp;menu=ultiDatos&amp;idp=1254735576550" target="_blank">Viviendas turísticas en España</a>, semestral). La distancia entre las dos líneas da una idea de cuántas inscripciones no están activas. Fuente: OpenRTA · Junta de Andalucía e INE (series VTE3889, VTE15629 y VTE28303).</p>
+    </section>
   </div>
 
   <!-- ── COMPARATIVA ────────────────────────────── -->
@@ -1511,6 +1519,16 @@ footer a { color: var(--teal); }
       <div id="cds-minis" class="cds-minis"></div>
       <p class="legend-note">Todos los países y España, de mayor a menor, con la cifra del periodo elegido y su variación. Cada punto suma los 12 meses anteriores, así se ve la tendencia sin el vaivén de las temporadas (la caída de 2020-2021 es la pandemia). Cada país tiene su propia escala: compara la forma, no la altura; el tamaño de cada mercado está en el gráfico de arriba.</p>
       <p class="fuente-graf">Fuente: <a href="https://www.costadelsolmalaga.org/bigdata/com1_tc-357990/viajeros-pernoctaciones?mun=29069" target="_blank" rel="noopener">Turismo Costa del Sol · Big Data (microdatos EOH del INE)</a></p>
+    </section>
+
+    <section>
+      <h2>Todos los turistas, se alojen donde se alojen <span class="pill">INE · teléfonos móviles</span></h2>
+      <div id="kpis-tmov" class="grid" style="margin-bottom:14px"></div>
+      <div class="chart-wrap"><canvas id="chTMOV"></canvas></div>
+      <div class="chart-wrap" style="height:360px;margin-top:14px"><canvas id="chTMOVPais"></canvas></div>
+      <p class="legend-note" id="tmov-nota">Cargando datos del INE…</p>
+      <p class="legend-note">Las cifras de arriba solo cuentan a quien duerme en hoteles y apartamentos reglados. Esta estadística experimental del INE cuenta a todas las personas que pasan al menos una noche en Marbella y residen fuera de la provincia, también las que se alojan en viviendas turísticas, segundas residencias o en casa de amigos. Se calcula a partir de la posición de los teléfonos móviles. Por eso las cifras no coinciden y se complementan.</p>
+      <p class="fuente-graf">Fuente: <a href="https://www.ine.es/experimental/turismo_moviles/experimental_turismo_moviles.htm" target="_blank" rel="noopener">INE · Medición del turismo a partir de teléfonos móviles</a> (tablas 52048 y 53464)</p>
     </section>
 
     <section>
@@ -1838,7 +1856,9 @@ function setStatus(msg, state = "loading") {
 
 // ─── INE FETCH ────────────────────────────────────────────────────────────
 async function fetchSerie(cod, nult) {
-    const r = await fetch(`${API}${cod}?nult=${nult}&det=2`);
+    // Un reintento: el INE corta a veces alguna petición suelta («Failed to fetch»).
+    const url = `${API}${cod}?nult=${nult}&det=2`;
+    const r = await fetch(url).catch(() => new Promise(ok => setTimeout(ok, 1500)).then(() => fetch(url)));
     if (!r.ok) throw new Error(`HTTP ${r.status} en ${cod}`);
     const j = await r.json();
     return (j.Data || []).map(d => {
@@ -3270,9 +3290,98 @@ function renderAirportMonth(month) {
 // ═══════════════════════════════════════════════════════════════════════════
 // ORIGEN & GASTO
 // ═══════════════════════════════════════════════════════════════════════════
+// ─── INE · Turistas medidos por teléfono móvil (TMOV) ────────────────────
+// A diferencia de la EOH, cuenta a todos los turistas que pernoctan en
+// Marbella, se alojen donde se alojen (hotel, VUT, segunda residencia, amigos).
+// 19:2822 = Marbella en la variable «municipios» del INE.
+const TMOV_MARBELLA = { ext: "TMOV180353", esp: "TMOV2113299" };
+async function loadTMOV() {
+    const nota = document.getElementById("tmov-nota");
+    try {
+        const [ext, esp, tabla] = await Promise.all([
+            fetchSerie(TMOV_MARBELLA.ext, 60),
+            fetchSerie(TMOV_MARBELLA.esp, 60),
+            fetch("https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/52048?tv=19:2822&nult=12").then(r => r.json()),
+        ]);
+        if (!ext.length) throw new Error("sin datos");
+        // El INE no publica las dos series al mismo ritmo (en dic-2026 la de
+        // extranjeros llegaba a dic-2025 y la de españoles a ago-2026): el eje
+        // une los meses de las dos y las sumas usan solo los meses comunes.
+        const clave = f => `${f.getFullYear()}-${String(f.getMonth()).padStart(2, "0")}`;
+        const mExt = Object.fromEntries(ext.map(p => [clave(p.fecha), p.valor]));
+        const mEsp = Object.fromEntries(esp.map(p => [clave(p.fecha), p.valor]));
+        const fechaDe = {};
+        [...ext, ...esp].forEach(p => { fechaDe[clave(p.fecha)] = p.fecha; });
+        const meses = Object.keys(fechaDe).sort();
+        const nombre = (f, corto) => `${MESES[f.getMonth()]} ${corto ? String(f.getFullYear()).slice(2) : f.getFullYear()}`;
+        const labels = meses.map(m => nombre(fechaDe[m], true));
+        const comunes = meses.filter(m => mExt[m] != null && mEsp[m] != null).slice(-12);
+        const ext12 = comunes.reduce((s, m) => s + mExt[m], 0);
+        const esp12 = comunes.reduce((s, m) => s + mEsp[m], 0);
+        const periodo = comunes.length ? `${nombre(fechaDe[comunes[0]])} – ${nombre(fechaDe[comunes.at(-1)])}` : "";
+        const ultE = esp.at(-1);
+        const ultLbl = nombre(ultE.fecha);
+        const haceUno = esp.find(p => p.fecha.getFullYear() === ultE.fecha.getFullYear() - 1 && p.fecha.getMonth() === ultE.fecha.getMonth());
+        const varEsp = haceUno ? (ultE.valor / haceUno.valor - 1) * 100 : null;
+        document.getElementById("kpis-tmov").innerHTML = [
+            { lbl: "Turistas extranjeros · 12 meses", val: fmt0.format(ext12), sub: periodo, cls: " gold" },
+            { lbl: "Turistas españoles · 12 meses", val: fmt0.format(esp12), sub: `de otras provincias · ${periodo}`, cls: "" },
+            { lbl: `Españoles en ${ultLbl}`, val: fmt0.format(ultE.valor), sub: varEsp !== null ? `${varEsp >= 0 ? "+" : ""}${fmt.format(varEsp)} % vs mismo mes del año anterior` : "último mes publicado", cls: " green" },
+            { lbl: "Peso del turista extranjero", val: ext12 + esp12 ? `${fmt.format(ext12 / (ext12 + esp12) * 100)} %` : "–", sub: "sobre el total de esos 12 meses", cls: "" },
+        ].map(k => `<div class="kpi${k.cls}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
+
+        destroyChart("chTMOV");
+        charts.chTMOV = new Chart(document.getElementById("chTMOV"), {
+            type: "bar",
+            data: { labels, datasets: [
+                { label: "Extranjeros", data: meses.map(m => mExt[m] ?? null), backgroundColor: "rgba(37,99,235,0.7)", stack: "t" },
+                { label: "Españoles de otras provincias", data: meses.map(m => mEsp[m] ?? null), backgroundColor: "rgba(5,150,105,0.6)", stack: "t" },
+            ] },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: LEGEND_PILLS, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmt0.format(ctx.parsed.y)}` } } },
+                scales: {
+                    x: { stacked: true, ticks: { color: TICKS, font: FONT, maxRotation: 0, autoSkip: true }, grid: { display: false } },
+                    y: { stacked: true, ticks: { color: TICKS, font: FONT, callback: v => fmt0.format(v) }, grid: { color: GRID }, beginAtZero: true },
+                },
+            },
+        });
+
+        // Países: suma de los últimos 12 meses de cada país (sin agregados).
+        const paises = (Array.isArray(tabla) ? tabla : [])
+            .map(s => {
+                const m = /^Turistas\. (.+?)\. Marbella\./.exec(s.Nombre || "");
+                return m ? { pais: m[1], v: (s.Data || []).reduce((t, d) => t + (d.Valor || 0), 0) } : null;
+            })
+            .filter(p => p && p.v > 0 && !/^(Total|Resto|Otros|América|Europa|Asia|África|Oceanía|Unión Europea)/i.test(p.pais))
+            .sort((a, b) => b.v - a.v).slice(0, 12);
+        destroyChart("chTMOVPais");
+        if (paises.length) {
+            charts.chTMOVPais = new Chart(document.getElementById("chTMOVPais"), {
+                type: "bar",
+                data: { labels: paises.map(p => p.pais), datasets: [{ label: "Turistas · últimos 12 meses", data: paises.map(p => Math.round(p.v)), backgroundColor: "rgba(37,99,235,0.6)", borderColor: C.blue, borderWidth: 1, borderRadius: 4 }] },
+                options: {
+                    indexAxis: "y", responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `${fmt0.format(ctx.parsed.x)} turistas` } } },
+                    scales: {
+                        x: { ticks: { color: TICKS, font: FONT, callback: v => fmt0.format(v) }, grid: { color: GRID }, beginAtZero: true },
+                        y: { ticks: { color: TICKS, font: FONT }, grid: { display: false } },
+                    },
+                },
+            });
+        }
+        const ultX = nombre(ext.at(-1).fecha);
+        nota.textContent = `El INE publica cada serie a su ritmo: extranjeros hasta ${ultX}, españoles hasta ${ultLbl}. Los países suman los 12 últimos meses publicados de extranjeros (hasta ${ultX}).`;
+    } catch (e) {
+        console.warn("TMOV", e);
+        nota.textContent = "No se han podido cargar los datos del INE de turismo por teléfono móvil. Inténtalo más tarde.";
+    }
+}
+
 async function loadOrigen() {
     initCdsPais();       // país de residencia (Turismo Costa del Sol · microdato EOH)
     loadFrontur();       // referencia nacional (llegadas por país)
+    loadTMOV();          // turistas medidos por teléfono móvil (INE, todo tipo de alojamiento)
     // Nota: las rutas de aeropuerto (Eurostat) están ahora en la pestaña Aeropuerto,
     // y el gasto (EGATUR) en la pestaña Economía.
 }
@@ -3973,7 +4082,67 @@ function renderRTAMensual() {
         },
     });
 }
+// ─── INE · Viviendas turísticas (VTE) frente al RTA ──────────────────────
+// El INE publica cada semestre las viviendas anunciadas en plataformas por
+// municipio. Se cruza con el RTA contando las inscripciones hasta cada fecha.
+async function renderVTE(records) {
+    const nota = document.getElementById("vte-nota");
+    try {
+        const [viv, plazas, pct] = await Promise.all([
+            fetchSerie("VTE3889", 40), fetchSerie("VTE15629", 40), fetchSerie("VTE28303", 40),
+        ]);
+        if (!viv.length) throw new Error("sin datos");
+        const fechasRTA = records
+            .map(r => r.registration_date || r.activity_start_date)
+            .filter(d => d && /^\d{4}-\d{2}/.test(d))
+            .map(d => d.slice(0, 7)).sort();
+        // Inscripciones acumuladas hasta el final del mes del dato INE.
+        const rtaHasta = f => {
+            const ym = `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, "0")}`;
+            let lo = 0, hi = fechasRTA.length;
+            while (lo < hi) { const m = (lo + hi) >> 1; if (fechasRTA[m] <= ym) lo = m + 1; else hi = m; }
+            return lo;
+        };
+        const labels = viv.map(p => `${MESES[p.fecha.getMonth()]} ${p.fecha.getFullYear()}`);
+        const ult = viv.at(-1), ant = viv.at(-2);
+        const rtaUlt = rtaHasta(ult.fecha);
+        const varPct = ant ? (ult.valor / ant.valor - 1) * 100 : null;
+        const lblUlt = labels.at(-1);
+        document.getElementById("kpis-vte").innerHTML = [
+            { lbl: "Viviendas anunciadas (INE)", val: fmt0.format(ult.valor), sub: `${lblUlt}${varPct !== null ? ` · ${varPct >= 0 ? "+" : ""}${fmt.format(varPct)} % vs semestre anterior` : ""}`, cls: " gold" },
+            { lbl: "Plazas anunciadas (INE)", val: plazas.length ? fmt0.format(plazas.at(-1).valor) : "–", sub: lblUlt, cls: "" },
+            { lbl: "% sobre viviendas del municipio", val: pct.length ? `${fmt.format(pct.at(-1).valor)} %` : "–", sub: "VUT anunciadas / viviendas censadas", cls: "" },
+            { lbl: "Inscritas en el RTA a esa fecha", val: fmt0.format(rtaUlt), sub: `${fmt.format(rtaUlt / ult.valor)} inscripciones por vivienda anunciada`, cls: " green" },
+        ].map(k => `<div class="kpi${k.cls}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
+
+        destroyChart("chVTEvsRTA");
+        charts.chVTEvsRTA = new Chart(document.getElementById("chVTEvsRTA"), {
+            type: "line",
+            data: {
+                labels,
+                datasets: [
+                    { label: "Inscritas en el RTA (acumulado)", data: viv.map(p => rtaHasta(p.fecha)), borderColor: C.gold, backgroundColor: "rgba(217,119,6,0.12)", fill: false, tension: .25, pointRadius: 3 },
+                    { label: "Anunciadas en plataformas (INE)", data: viv.map(p => p.valor), borderColor: C.blue, backgroundColor: "rgba(59,130,246,0.15)", fill: true, tension: .25, pointRadius: 3 },
+                ],
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: LEGEND_PILLS, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${fmt0.format(ctx.parsed.y)}` } } },
+                scales: {
+                    x: { ticks: { color: TICKS, font: FONT }, grid: { color: GRID } },
+                    y: { ticks: { color: TICKS, font: FONT, callback: v => fmt0.format(v) }, grid: { color: GRID }, beginAtZero: true },
+                },
+            },
+        });
+        nota.textContent = `INE: ${labels[0]} – ${lblUlt}, un dato por semestre. RTA: inscripciones acumuladas hasta el final de cada uno de esos meses.`;
+    } catch (e) {
+        console.warn("VTE", e);
+        nota.textContent = "No se han podido cargar los datos del INE de viviendas turísticas. Inténtalo más tarde.";
+    }
+}
+
 function renderRTA(records, total) {
+    renderVTE(records);
     const byYear = {}, placesByYear = {}, uaByYear = {}, byLocality = {}, byMonth = {};
     let totPlaces = 0, totUA = 0, withCoords = 0;
     records.forEach(r => {

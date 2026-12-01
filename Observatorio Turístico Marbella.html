@@ -3371,7 +3371,7 @@ async function loadTMOV() {
             });
         }
         const ultX = nombre(ext.at(-1).fecha);
-        nota.textContent = `El INE publica cada serie a su ritmo: extranjeros hasta ${ultX}, españoles hasta ${ultLbl}. Los países suman los 12 últimos meses publicados de extranjeros (hasta ${ultX}).`;
+        nota.textContent = `Españoles hasta ${ultLbl}. Extranjeros hasta ${ultX}: el INE cerró esa serie en diciembre de 2025 para integrarla en FRONTUR y no ha dicho cuándo volverá a dar el dato por municipio. Los países suman los 12 últimos meses publicados de extranjeros (hasta ${ultX}); los dos totales de 12 meses usan los meses que tienen ambas series.`;
     } catch (e) {
         console.warn("TMOV", e);
         nota.textContent = "No se han podido cargar los datos del INE de turismo por teléfono móvil. Inténtalo más tarde.";

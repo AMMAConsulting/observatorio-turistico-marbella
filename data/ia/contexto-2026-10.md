@@ -29,17 +29,17 @@ Fuente: Observatorio Turístico de Marbella (punto turístico de Marbella del IN
 ### Apartamentos turísticos · INE, Encuesta de Ocupación en Apartamentos (EOAP)
 | Indicador | Mes | Valor | Mismo mes año anterior | Var. interanual | Mes anterior | Var. mensual | Acumulado del año | Acumulado año anterior | Var. acumulada |
 |---|---|---|---|---|---|---|---|---|---|
-| Pernoctaciones totales | septiembre 2026 (último publicado) · provisional | 53.658 | 63.576 | **−15,6 %** | 93.273 | −42,47 % | 588.004 | 602.403 | −2,39 % |
-| Pernoctaciones · residentes en España | septiembre 2026 (último publicado) · provisional | 4.768 | 4.094 | **+16,46 %** | 17.099 | −72,12 % | 60.099 | 71.279 | −15,68 % |
-| Pernoctaciones · residentes en el extranjero | septiembre 2026 (último publicado) · provisional | 48.890 | 59.482 | **−17,81 %** | 76.174 | −35,82 % | 527.905 | 531.124 | −0,61 % |
-| Viajeros totales | septiembre 2026 (último publicado) · provisional | 10.658 | 9.424 | **+13,09 %** | 18.076 | −41,04 % | 100.182 | 95.605 | +4,79 % |
-| Ocupación por plazas (%) | septiembre 2026 (último publicado) · provisional | 31 | 32,51 | **−1,51 p.p.** | 56,87 | −25,87 p.p. |  |  |  |
-| Ocupación por apartamentos (%) | septiembre 2026 (último publicado) · provisional | 71,65 | 57,7 | **+13,95 p.p.** | 91,59 | −19,94 p.p. |  |  |  |
-| Ocupación por apartamentos en fin de semana (%) | septiembre 2026 (último publicado) · provisional | 76,3 | 68,12 | **+8,18 p.p.** | 94,35 | −18,05 p.p. |  |  |  |
-| Estancia media (días) | septiembre 2026 (último publicado) · provisional | 5,03 | 6,75 | **−25,48 %** | 5,16 | −2,52 % |  |  |  |
-| Apartamentos estimados | septiembre 2026 (último publicado) · provisional | 1.267 | 1.660 | **−23,67 %** | 1.294 | −2,09 % |  |  |  |
-| Plazas estimadas | septiembre 2026 (último publicado) · provisional | 5.726 | 6.519 | **−12,16 %** | 5.792 | −1,14 % |  |  |  |
-| Personal empleado | septiembre 2026 (último publicado) · provisional | 591 | 511 | **+15,66 %** | 525 | +12,57 % |  |  |  |
+| Pernoctaciones totales | octubre 2026 · provisional | 61.837 | 61.600 | **+0,38 %** | 53.658 | +15,24 % | 649.841 | 664.003 | −2,13 % |
+| Pernoctaciones · residentes en España | octubre 2026 · provisional | 4.157 | 2.665 | **+55,98 %** | 4.768 | −12,81 % | 64.256 | 73.944 | −13,1 % |
+| Pernoctaciones · residentes en el extranjero | octubre 2026 · provisional | 57.680 | 58.935 | **−2,13 %** | 48.890 | +17,98 % | 585.585 | 590.059 | −0,76 % |
+| Viajeros totales | octubre 2026 · provisional | 10.021 | 7.254 | **+38,14 %** | 10.658 | −5,98 % | 110.203 | 102.859 | +7,14 % |
+| Ocupación por plazas (%) | octubre 2026 · provisional | 41,2 | 30,53 | **+10,67 p.p.** | 31 | +10,2 p.p. |  |  |  |
+| Ocupación por apartamentos (%) | octubre 2026 · provisional | 82,48 | 51 | **+31,48 p.p.** | 71,65 | +10,83 p.p. |  |  |  |
+| Ocupación por apartamentos en fin de semana (%) | octubre 2026 · provisional | 83,58 | 50,27 | **+33,31 p.p.** | 76,3 | +7,28 p.p. |  |  |  |
+| Estancia media (días) | octubre 2026 · provisional | 6,17 | 8,49 | **−27,33 %** | 5,03 | +22,66 % |  |  |  |
+| Apartamentos estimados | octubre 2026 · provisional | 1.291 | 1.652 | **−21,85 %** | 1.267 | +1,89 % |  |  |  |
+| Plazas estimadas | octubre 2026 · provisional | 5.786 | 6.509 | **−11,11 %** | 5.726 | +1,05 % |  |  |  |
+| Personal empleado | octubre 2026 · provisional | 617 | 488 | **+26,43 %** | 591 | +4,4 % |  |  |  |
 
 ### Plataformas digitales · INE, Ocupación en Alojamientos Turísticos (OAT, experimental: Airbnb, Booking, Vrbo…)
 | Indicador | Mes | Valor | Mismo mes año anterior | Var. interanual | Mes anterior | Var. mensual | Acumulado del año | Acumulado año anterior | Var. acumulada |
@@ -107,4 +107,4 @@ Primeros mercados internacionales citados por AENA en su nota de prensa (pasajer
 ### Viviendas con fines turísticos · Registro de Turismo de Andalucía (RTA, volcado OpenRTA)
 Altas inscritas en octubre 2026: 37; mismo mes del año anterior: 31 (+19,35 %).
 Altas acumuladas enero–octubre 2026: 670 frente a 1.481 en 2025 (−54,76 %).
-Parque inscrito a fecha del volcado (2026-11-30): 15.795 VUT y 92.225 plazas. Es la foto actual, no la del mes de referencia; el registro no refleja bajas con fecha.
+Parque inscrito a fecha del volcado (2026-12-02): 15.795 VUT y 92.224 plazas. Es la foto actual, no la del mes de referencia; el registro no refleja bajas con fecha.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Observatorio Turístico de Marbella (DTI): pernoctaciones, viajeros, ocupación, ADR/RevPAR, plataformas digitales, VUT, aeropuerto AGP, clima y economía. Datos abiertos INE, OpenRTA, Eurostat, BCE y Open-Meteo.">
+<meta name="description" content="Observatorio Turístico de Marbella (DTI): pernoctaciones, viajeros, ocupación, ADR/RevPAR, plataformas digitales, VUT, aeropuerto AGP, tren (AVE Madrid-Málaga y Cercanías), clima y economía. Datos abiertos INE, OpenRTA, CNMC, Ministerio de Transportes, Renfe, Eurostat, BCE y Open-Meteo.">
 <title>Observatorio Turístico · Marbella DTI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23133541'/%3E%3Ctext x='50' y='72' font-size='60' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1253,6 +1253,7 @@ footer a { color: var(--teal); }
     <button data-view="comp"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span>Comparativa</span></button>
     <button data-view="origen"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span>Nacionalidades</span></button>
     <button data-view="airport"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-1-3-8 2-5-6-2 1 3 6-5 1-2-2-1 1 2 4z"/><path d="M2 21h20"/></svg></span><span>Aeropuerto AGP</span></button>
+    <button data-view="tren"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8"/><path d="M8 17l-2 4M16 17l2 4"/></svg></span><span>Tren</span></button>
     <div class="nav-group">Contexto</div>
     <button data-view="econ"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>Economía</span></button>
     <button data-view="weather"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span>Clima</span></button>
@@ -1261,7 +1262,7 @@ footer a { color: var(--teal); }
   </nav>
   <div class="side-footer">
     <div class="side-status"><span></span> Datos abiertos oficiales</div>
-    <div class="side-src">INE · AENA · Junta de Andalucía · Eurostat · BCE · Open-Meteo</div>
+    <div class="side-src">INE · AENA · CNMC · Transportes · Renfe · Junta de Andalucía · Eurostat · BCE · Open-Meteo</div>
     <p>Elaboración: AMMA Consulting</p>
   </div>
 </aside>
@@ -1688,6 +1689,91 @@ footer a { color: var(--teal); }
       </div>
       <div class="chart-wrap" style="height:360px"><canvas id="chOrigenEvol"></canvas></div>
       <p class="legend-note">Evolución de los pasajeros de los principales mercados emisores del aeropuerto de Málaga (LEMG) en el rango de meses seleccionado. Fuente: Eurostat avia_par_es.</p>
+    </section>
+  </div>
+
+  <!-- ── TREN ─────────────────────────────────────── -->
+  <div id="view-tren" class="view">
+    <div class="airport-note">
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M12 3v8M8 17l-2 4M16 17l2 4"/></svg>Marbella no tiene estación: quien viene en tren llega a Málaga y sigue por carretera, o en Cercanías hasta Fuengirola. Aquí está lo que se publica en abierto sobre el tren en Málaga: el corredor de alta velocidad Madrid-Málaga/Granada por operador y su precio medio (<a href="https://catalogodatos.cnmc.es/dataset/ds_24406_1" target="_blank" rel="noopener" style="color:var(--accent)">CNMC</a>, trimestral y mensual) y las series anuales de Larga y Media Distancia y Cercanías del <a href="https://www.transportes.gob.es/transporte-terrestre/estadistica-estudios/informacion-estadistica/estadisticas-del-sector-empresarial-ferroviario-operacion-estadistica-8259-del-plan-estadistico-nacional-2021-2024" target="_blank" rel="noopener" style="color:var(--accent)">Ministerio de Transportes</a>, hechas con datos de Renfe y Adif. Adif no publica viajeros por estación en abierto; el único detalle por estación de Cercanías es de <a href="https://data.renfe.com/dataset/volumen-de-viajeros-por-franja-horaria-malaga" target="_blank" rel="noopener" style="color:var(--accent)">Renfe</a>, y de 2018.
+    </div>
+    <div id="tren-estado" class="legend-note" style="margin:0 0 14px;color:var(--accent)">Cargando datos ferroviarios…</div>
+    <div id="kpis-tren" class="grid"></div>
+
+    <section>
+      <h2>Viajeros del AVE Madrid-Málaga/Granada por operador <span class="pill">CNMC · trimestral</span></h2>
+      <div class="chart-wrap" style="height:340px"><canvas id="chTrenViajeros"></canvas></div>
+      <p id="tren-viajeros-nota" class="legend-note">Viajeros de alta velocidad en el corredor Madrid-Málaga/Granada, que la CNMC publica junto: incluye los trenes a Granada y las paradas intermedias (Córdoba, Antequera…).</p>
+    </section>
+
+    <section>
+      <h2>Plazas ofertadas y viajeros en el corredor <span class="pill">CNMC · trimestral</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenOferta"></canvas></div>
+      <p class="legend-note">Suma de todos los operadores. La distancia entre las dos líneas son los asientos que salen a la venta y no se venden.</p>
+    </section>
+
+    <section>
+      <h2>Aprovechamiento de los trenes por operador <span class="pill">CNMC · trimestral</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenAprov"></canvas></div>
+      <p class="legend-note">Viajeros-km entre plazas-km ofertadas: qué parte de los asientos va ocupada, de media, a lo largo del recorrido.</p>
+    </section>
+
+    <section>
+      <h2>Precio medio del billete Madrid-Málaga <span class="pill">CNMC · mensual</span></h2>
+      <div class="chart-wrap" style="height:320px"><canvas id="chTrenPrecio"></canvas></div>
+      <p class="legend-note">Euros por billete del trayecto Madrid-Málaga, calculados por la CNMC con los ingresos y viajeros que declaran los operadores. AVE y AVLO son los dos productos de Renfe; «Total» es la media de todos los billetes vendidos.</p>
+    </section>
+
+    <section>
+      <h2>Ingresos por venta de billetes del corredor <span class="pill">CNMC · trimestral</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenIngresos"></canvas></div>
+      <p class="legend-note">Millones de euros, todos los operadores del corredor Madrid-Málaga/Granada. La CNMC publica este dato solo para el total del corredor.</p>
+    </section>
+
+    <section>
+      <h2>Málaga frente a los otros corredores de alta velocidad <span class="pill">CNMC · últimos 4 trimestres</span></h2>
+      <div class="chart-wrap" style="height:300px"><canvas id="chTrenCorredores"></canvas></div>
+      <p id="tren-corredores-nota" class="legend-note">Viajeros de todos los operadores. Las barras grises son los mismos cuatro trimestres del año anterior.</p>
+    </section>
+
+    <section>
+      <h2>Viajeros entre Madrid y Málaga por año <span class="pill">Ministerio de Transportes · anual</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenOD"></canvas></div>
+      <p class="legend-note">Viajeros de Larga Distancia y alta velocidad en la relación Madrid-Málaga, los dos sentidos, desde 1993. El salto de 2008 es la llegada del AVE a Málaga (diciembre de 2007).</p>
+    </section>
+
+    <section>
+      <h2>Viajeros de Larga y Media Distancia en Málaga <span class="pill">Ministerio de Transportes · anual</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenMalaga"></canvas></div>
+      <p class="legend-note">Viajeros que suben o bajan en la ciudad de Málaga, sin contar Cercanías. Media Distancia son los regionales y los Avant; el Ministerio la publica para Málaga desde 2008.</p>
+    </section>
+
+    <section>
+      <h2>Cercanías Málaga: viajeros por año <span class="pill">Ministerio de Transportes · anual</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenCerc"></canvas></div>
+      <p class="legend-note">Núcleo de Cercanías de Málaga: líneas C1 (Málaga-Aeropuerto-Fuengirola) y C2 (Málaga-Álora). Desde septiembre de 2022 los abonos recurrentes de Cercanías fueron gratuitos.</p>
+    </section>
+
+    <section>
+      <h2>Cercanías: viajeros por municipio <span class="pill">Ministerio de Transportes · anual</span></h2>
+      <div class="chart-wrap"><canvas id="chTrenCercMun"></canvas></div>
+      <p class="legend-note">Viajeros que suben o bajan en las estaciones de cada municipio. El Ministerio solo publica los 30 municipios con más viajeros de España cada año: los huecos son años en que el municipio no entró en esa lista.</p>
+    </section>
+
+    <section>
+      <h2>Cercanías: subidas y bajadas por estación <span class="pill">Renfe · día tipo de 2018</span></h2>
+      <div class="chart-wrap" style="height:540px"><canvas id="chTrenEstaciones"></canvas></div>
+      <p class="legend-note">Viajeros de un día tipo de 2018 en cada estación del núcleo de Málaga. Es el único año que Renfe ha publicado por estación: sirve para ver el peso de cada parada (el Aeropuerto, Torremolinos, Fuengirola…), no el volumen de hoy.</p>
+    </section>
+
+    <section>
+      <h2>Cercanías: viajeros a lo largo del día <span class="pill">Renfe · día tipo de 2018</span></h2>
+      <div class="month-picker" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+        <label for="tren-estacion" style="font-size:12px;color:var(--muted);font-weight:600">Estación:</label>
+        <select id="tren-estacion" style="background:var(--card);color:var(--text);border:1px solid var(--border);padding:6px 12px;border-radius:6px;font-size:13px;font-family:var(--mono)"></select>
+      </div>
+      <div class="chart-wrap"><canvas id="chTrenFranjas"></canvas></div>
+      <p class="legend-note">Subidas más bajadas en cada media hora de un día tipo de 2018.</p>
     </section>
   </div>
 </main>
@@ -2629,6 +2715,7 @@ function dlCargarVista(view) {
     if (view === "origen"  && !LOADED.origen)  { loadOrigen();  LOADED.origen  = true; }
     if (view === "econ"    && !LOADED.econ)    { loadEcon();    LOADED.econ    = true; }
     if (view === "rta"     && !LOADED.rta)     { loadRTA();     LOADED.rta     = true; }
+    if (view === "tren"    && !LOADED.tren)    { loadTren();    LOADED.tren    = true; }
 }
 
 function dlGraficasDe(view) {
@@ -2722,6 +2809,12 @@ const DESCARGAS = [
         { t: "Pasajeros y operaciones (AENA)", d: "Serie mensual del aeropuerto de Málaga-Costa del Sol desde 2015.", f: "aeropuerto-aena", b: dlAENAmensual },
         { t: "Pasajeros por país (AENA)", d: "Principales mercados según las notas de prensa mensuales.", f: "aeropuerto-mercados", b: dlAENAmercados },
         { t: "Resto de gráficas del aeropuerto", d: "Rutas y mercados por país (Eurostat, histórico) y demás gráficas de la pestaña; una hoja por gráfica.", f: "aeropuerto-graficas", b: () => dlGraficas("airport") },
+    ] },
+    { tab: "Tren", items: [
+        { t: "Corredor Madrid-Málaga/Granada (CNMC)", d: "Viajeros, plazas, viajeros-km, plazas-km y tren-km por operador e ingresos del corredor, por trimestre desde 2016.", f: "tren-corredor-cnmc", b: dlTrenCorredor },
+        { t: "Precio medio Madrid-Málaga (CNMC)", d: "Precio medio mensual del billete por operador desde noviembre de 2022.", f: "tren-precio-cnmc", b: dlTrenPrecio },
+        { t: "Series anuales del Ministerio", d: "Relación Madrid-Málaga, Larga y Media Distancia en Málaga, Cercanías por núcleo y por municipio.", f: "tren-ministerio", b: dlTrenMinisterio },
+        { t: "Cercanías por estación y franja (Renfe 2018)", d: "Subidas y bajadas de un día tipo de 2018 en cada estación y media hora.", f: "tren-cercanias-renfe-2018", b: dlTrenRenfe },
     ] },
 ];
 
@@ -3138,6 +3231,306 @@ function renderAirport(agg, rows, aena) {
             }
         }
     });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TREN view · data/ferrocarril.json (Action actualizar-ferrocarril.yml)
+// CNMC, Ministerio de Transportes y Renfe no admiten CORS: se descargan en la
+// Action y la página solo lee el JSON.
+// ═══════════════════════════════════════════════════════════════════════════
+let TREN = null;
+const TREN_OP = {
+    "Renfe Viajeros": { n: "Renfe", c: C.purple },
+    "Iryo":           { n: "Iryo",  c: C.pink },
+    "OUIGO":          { n: "Ouigo", c: C.cyan },
+};
+const TREN_PRECIO = {
+    "Renfe-AVE":  { n: "Renfe AVE",  c: C.purple },
+    "Renfe-AVLO": { n: "Renfe AVLO", c: "#a78bfa" },
+    "Iryo":       { n: "Iryo",       c: C.pink },
+    "OUIGO":      { n: "Ouigo",      c: C.cyan },
+    "Total":      { n: "Total",      c: "#0f172a" },
+};
+const TREN_MUN_COL = [C.blue, C.orange, C.teal, C.purple, C.pink, C.yellow, C.green];
+const trimLbl = t => { const [y, q] = String(t).split("T"); return `T${q} ${y}`; };
+const trenRGBA = (hex, a) => {
+    const h = hex.replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(x => x + x).join("") : h, 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+// Suma de los operadores en el trimestre i (null si ninguno tiene dato)
+function trenSuma(ops, campo, i) {
+    let s = 0, hay = false;
+    Object.values(ops).forEach(o => { const v = o[campo]?.[i]; if (v != null) { s += v; hay = true; } });
+    return hay ? s : null;
+}
+const trenMill = v => fmt.format(Math.round(v / 1e4) / 100) + " M";
+
+async function cargarTren() {
+    if (TREN) return TREN;
+    const r = await fetch("data/ferrocarril.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    TREN = await r.json();
+    return TREN;
+}
+
+async function loadTren() {
+    const est = document.getElementById("tren-estado");
+    try { await cargarTren(); }
+    catch (e) {
+        console.error(e);
+        est.textContent = "No se pudieron cargar los datos ferroviarios: " + e.message;
+        est.style.color = "var(--bad)";
+        return;
+    }
+    const c = TREN.cnmc_corredor, p = TREN.cnmc_precio, m = TREN.mitma;
+    const act = (TREN.actualizado || "").slice(0, 10).split("-").reverse().join("/");
+    est.textContent = `CNMC hasta ${trimLbl(c.trimestres.at(-1))} (precio hasta ${fmtMonth(p.meses.at(-1))}) · Ministerio de Transportes hasta ${m.ultimo_anio} · revisado el ${act}`;
+    est.style.color = "var(--good)";
+    const pasos = [renderTrenKPIs, renderTrenCorredor, renderTrenPrecio, renderTrenAnual, renderTrenRenfe];
+    pasos.forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+}
+
+// ── Gráficas genéricas de la pestaña ─────────────────────────────────────
+function trenLinea(id, labels, series, { yFmt = v => fmt0.format(v), y = {} } = {}) {
+    destroyChart(id);
+    charts[id] = new Chart(document.getElementById(id), {
+        type: "line",
+        data: {
+            labels,
+            datasets: series.map(d => ({
+                label: d.label, data: d.data, borderColor: d.color,
+                backgroundColor: d.fill ? trenRGBA(d.color, .12) : d.color,
+                fill: !!d.fill, borderDash: d.dash || [], borderWidth: d.width || 2,
+                tension: .25, pointRadius: 0, pointHoverRadius: 4, spanGaps: false,
+            })),
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+                legend: LEGEND_PILLS,
+                tooltip: { filter: it => it.parsed.y != null,
+                           callbacks: { label: ctx => `${ctx.dataset.label}: ${yFmt(ctx.parsed.y)}` } },
+            },
+            scales: {
+                x: { ticks: { color: TICKS, font: FONT, autoSkip: true, autoSkipPadding: 14, maxRotation: 0 }, grid: { display: false } },
+                y: { beginAtZero: true, ticks: { color: TICKS, font: FONT, callback: v => yFmt(v) }, grid: { color: GRID }, ...y },
+            },
+        },
+    });
+}
+
+function trenBarras(id, labels, series, { stacked = false, horizontal = false, yFmt = v => fmt0.format(v) } = {}) {
+    destroyChart(id);
+    const val = horizontal ? "x" : "y", cat = horizontal ? "y" : "x";
+    charts[id] = new Chart(document.getElementById(id), {
+        type: "bar",
+        data: {
+            labels,
+            datasets: series.map(d => ({
+                label: d.label, data: d.data,
+                backgroundColor: d.colors || trenRGBA(d.color, .75),
+                borderColor: d.borders || d.color, borderWidth: 0, borderRadius: 3,
+                maxBarThickness: 48,
+            })),
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false, indexAxis: horizontal ? "y" : "x",
+            interaction: { mode: "index", intersect: false, axis: cat },
+            plugins: {
+                legend: series.length > 1 ? LEGEND_PILLS : { display: false },
+                tooltip: { filter: it => it.parsed[val] != null,
+                           callbacks: { label: ctx => `${ctx.dataset.label}: ${yFmt(ctx.parsed[val])}` } },
+            },
+            scales: {
+                [cat]: { stacked, ticks: { color: TICKS, font: FONT, autoSkip: !horizontal, autoSkipPadding: 10, maxRotation: 0 }, grid: { display: false } },
+                [val]: { stacked, beginAtZero: true, ticks: { color: TICKS, font: FONT, callback: v => yFmt(v) }, grid: { color: GRID } },
+            },
+        },
+    });
+}
+
+// ── KPIs ─────────────────────────────────────────────────────────────────
+function renderTrenKPIs() {
+    const c = TREN.cnmc_corredor, ops = c.operadores, i = c.trimestres.length - 1, t = trimLbl(c.trimestres[i]);
+    const viaj = j => j >= 0 ? trenSuma(ops, "viajeros", j) : null;
+    const suma4 = j0 => { let s = 0; for (let j = j0 - 3; j <= j0; j++) s += viaj(j) || 0; return s; };
+    const aprov = j => { const vk = trenSuma(ops, "viajeros_km", j), pk = trenSuma(ops, "plazas_km", j); return vk && pk ? vk / pk * 100 : null; };
+    const varr = (a, b) => (a != null && b) ? fmtPct(a / b - 1) : "—";
+    const vU = viaj(i), renfe = ops["Renfe Viajeros"]?.viajeros[i] || 0;
+
+    const P = TREN.cnmc_precio, tot = P.empresas.Total || [], pm = P.meses.length - 1, ym = P.meses[pm];
+    const pA = tot[P.meses.indexOf(shiftYM(ym, -12))];
+    const m = TREN.mitma, ua = String(m.ultimo_anio), ub = String(m.ultimo_anio - 1);
+    const cerc = m.cercanias_nucleos["Málaga"] || {}, od = m.od_madrid_malaga || {};
+    const a1 = aprov(i), a0 = aprov(i - 4);
+
+    const kpis = [
+        { lbl: `AVE Madrid-Málaga/Granada · ${t}`, val: fmt0.format(vU), sub: varr(vU, viaj(i - 4)) + " interanual", cls: "" },
+        { lbl: "Viajeros, últimos 4 trimestres", val: trenMill(suma4(i)), sub: varr(suma4(i), suma4(i - 4)) + " frente a los 4 anteriores", cls: " gold" },
+        { lbl: `Asientos ocupados · ${t}`, val: a1 == null ? "n/d" : fmt.format(Math.round(a1 * 10) / 10) + " %", sub: a0 == null ? "" : `${fmt.format(Math.round(a0 * 10) / 10)} % hace un año`, cls: " green" },
+        { lbl: `Billete medio Madrid-Málaga · ${fmtMonth(ym)}`, val: tot[pm] == null ? "n/d" : fmt.format(tot[pm]) + " €", sub: varr(tot[pm], pA) + " interanual", cls: "" },
+        { lbl: `Viajeros de Iryo y Ouigo · ${t}`, val: vU ? fmt.format(Math.round((vU - renfe) / vU * 1000) / 10) + " %" : "n/d", sub: "del total del corredor", cls: " gold" },
+        { lbl: `Cercanías Málaga · ${ua}`, val: cerc[ua] ? trenMill(cerc[ua]) : "n/d", sub: varr(cerc[ua], cerc[ub]) + ` frente a ${ub}`, cls: " green" },
+        { lbl: `Viajeros Madrid-Málaga · ${ua}`, val: od[ua] ? trenMill(od[ua]) : "n/d", sub: varr(od[ua], od[ub]) + ` frente a ${ub}`, cls: "" },
+    ];
+    document.getElementById("kpis-tren").innerHTML = kpis
+        .map(k => `<div class="kpi${k.cls}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
+}
+
+// ── Corredor Madrid-Málaga/Granada (CNMC) ────────────────────────────────
+function renderTrenCorredor() {
+    const c = TREN.cnmc_corredor, ops = c.operadores, T = c.trimestres, labels = T.map(trimLbl);
+    const idx = T.map((_, i) => i);
+
+    trenBarras("chTrenViajeros", labels, Object.entries(ops).map(([k, o]) => ({
+        label: TREN_OP[k]?.n || k, data: o.viajeros, color: TREN_OP[k]?.c || C.blue,
+    })), { stacked: true });
+    const desde = k => { const j = (ops[k]?.viajeros || []).findIndex(v => v); return j >= 0 ? trimLbl(T[j]) : null; };
+    const nuevos = ["Iryo", "OUIGO"].filter(desde).map(k => `${TREN_OP[k].n} desde ${desde(k)}`);
+    if (nuevos.length) document.getElementById("tren-viajeros-nota").textContent +=
+        ` Además de Renfe operan ${nuevos.join(" y ")}. Los trimestres de 2026 recogen los cortes de la línea; según la CNMC se reabrió en vía única el 30 de abril.`;
+
+    // Oferta y demanda: desde el primer trimestre con plazas publicadas
+    const i0 = Math.max(0, idx.findIndex(i => trenSuma(ops, "plazas", i) != null));
+    trenLinea("chTrenOferta", labels.slice(i0), [
+        { label: "Plazas ofertadas", data: idx.slice(i0).map(i => trenSuma(ops, "plazas", i)), color: C.gold, dash: [5, 4] },
+        { label: "Viajeros", data: idx.slice(i0).map(i => trenSuma(ops, "viajeros", i)), color: C.blue, fill: true },
+    ]);
+
+    const pct = v => fmt.format(Math.round(v * 10) / 10) + " %";
+    const ap = (o, i) => (o.viajeros_km[i] && o.plazas_km[i]) ? o.viajeros_km[i] / o.plazas_km[i] * 100 : null;
+    trenLinea("chTrenAprov", labels, [
+        ...Object.entries(ops).map(([k, o]) => ({ label: TREN_OP[k]?.n || k, data: idx.map(i => ap(o, i)), color: TREN_OP[k]?.c || C.blue })),
+        { label: "Todos", data: idx.map(i => { const vk = trenSuma(ops, "viajeros_km", i), pk = trenSuma(ops, "plazas_km", i); return vk && pk ? vk / pk * 100 : null; }), color: "#0f172a", width: 2.5 },
+    ], { yFmt: pct, y: { max: 100 } });
+
+    const j0 = c.ingresos.findIndex(v => v != null);
+    if (j0 >= 0) trenBarras("chTrenIngresos", labels.slice(j0), [
+        { label: "Ingresos (millones €)", data: c.ingresos.slice(j0).map(v => v == null ? null : Math.round(v / 1e4) / 100), color: C.teal },
+    ], { yFmt: v => fmt.format(v) + " M€" });
+
+    // Comparación con los otros corredores: últimos 4 trimestres y los 4 anteriores
+    const n = T.length, sum = (arr, a, b) => arr.slice(a, b).reduce((s, v) => s + (v || 0), 0);
+    const filas = Object.entries(c.corredores || {})
+        .map(([k, v]) => ({ k, act: sum(v, n - 4, n), ant: sum(v, n - 8, n - 4) }))
+        .sort((a, b) => b.act - a.act);
+    const esMal = k => /m[aá]laga/i.test(k);
+    trenBarras("chTrenCorredores", filas.map(f => f.k), [
+        { label: `${trimLbl(T[n - 4])} – ${trimLbl(T[n - 1])}`, data: filas.map(f => f.act), color: C.blue,
+          colors: filas.map(f => esMal(f.k) ? trenRGBA(C.orange, .85) : trenRGBA(C.blue, .7)) },
+        { label: "Mismos trimestres del año anterior", data: filas.map(f => f.ant), color: "#94a3b8" },
+    ], { horizontal: true });
+}
+
+// ── Precio medio Madrid-Málaga (CNMC) ────────────────────────────────────
+function renderTrenPrecio() {
+    const P = TREN.cnmc_precio;
+    const orden = Object.keys(P.empresas).sort((a, b) => (a === "Total") - (b === "Total"));
+    trenLinea("chTrenPrecio", P.meses.map(fmtMonth), orden.map(e => ({
+        label: TREN_PRECIO[e]?.n || e, data: P.empresas[e], color: TREN_PRECIO[e]?.c || C.blue,
+        width: e === "Total" ? 3 : 1.8,
+    })), { yFmt: v => fmt.format(v) + " €", y: { beginAtZero: false } });
+}
+
+// ── Series anuales del Ministerio ────────────────────────────────────────
+function renderTrenAnual() {
+    const m = TREN.mitma;
+    const crisis = y => y === "2020" || y === "2021";
+    const anios = o => Object.keys(o || {}).filter(y => o[y] != null).sort();
+
+    const od = m.od_madrid_malaga, yo = anios(od);
+    trenBarras("chTrenOD", yo, [{ label: "Viajeros Madrid-Málaga", data: yo.map(y => od[y]), color: C.blue,
+        colors: yo.map(y => crisis(y) ? "rgba(239,68,68,0.55)" : trenRGBA(C.blue, .7)) }]);
+
+    const ld = m.malaga_ld || {}, md = m.malaga_md || {};
+    const ym = [...new Set([...anios(ld), ...anios(md)])].sort();
+    trenBarras("chTrenMalaga", ym, [
+        { label: "Larga Distancia y AVE", data: ym.map(y => ld[y] ?? null), color: C.blue },
+        { label: "Media Distancia", data: ym.map(y => md[y] ?? null), color: C.teal },
+    ], { stacked: true });
+
+    const ce = m.cercanias_nucleos["Málaga"] || {}, yc = anios(ce);
+    trenBarras("chTrenCerc", yc, [{ label: "Viajeros Cercanías Málaga", data: yc.map(y => ce[y]), color: C.teal,
+        colors: yc.map(y => crisis(y) ? "rgba(239,68,68,0.55)" : trenRGBA(C.teal, .75)) }]);
+
+    const mun = m.cercanias_municipios || {};
+    const ymu = [...new Set(Object.values(mun).flatMap(anios))].sort();
+    trenBarras("chTrenCercMun", ymu, Object.entries(mun).map(([k, v], i) => ({
+        label: k, data: ymu.map(y => v[y] ?? null), color: TREN_MUN_COL[i % TREN_MUN_COL.length],
+    })));
+}
+
+// ── Renfe 2018: estaciones y franjas ─────────────────────────────────────
+function renderTrenRenfe() {
+    const r = TREN.renfe2018;
+    if (!r) return;
+    const est = r.estaciones;
+    trenBarras("chTrenEstaciones", est.map(e => e.n), [
+        { label: "Suben", data: est.map(e => e.subidos), color: C.blue },
+        { label: "Bajan", data: est.map(e => e.bajados), color: C.gold },
+    ], { horizontal: true });
+
+    const sel = document.getElementById("tren-estacion");
+    if (!sel.options.length) {
+        sel.innerHTML = `<option value="">Todas las estaciones</option>` +
+            est.map((e, i) => `<option value="${i}">${e.n}</option>`).join("");
+        sel.addEventListener("change", pintarFranjas);
+    }
+    pintarFranjas();
+}
+
+function pintarFranjas() {
+    const r = TREN.renfe2018, v = document.getElementById("tren-estacion").value;
+    const datos = v === "" ? r.total : r.estaciones[+v].franjas;
+    const nombre = v === "" ? "Todas las estaciones" : r.estaciones[+v].n;
+    trenBarras("chTrenFranjas", r.franjas.map(f => f.split("-")[0].trim()), [
+        { label: nombre, data: datos, color: C.teal },
+    ]);
+}
+
+// ── Descargas ────────────────────────────────────────────────────────────
+async function dlTrenCorredor() {
+    const c = (await cargarTren()).cnmc_corredor;
+    const filas = [];
+    c.trimestres.forEach((t, i) => Object.entries(c.operadores).forEach(([k, o]) =>
+        filas.push([t, TREN_OP[k]?.n || k, o.viajeros[i], o.plazas[i], o.viajeros_km[i], o.plazas_km[i], o.tren_km[i]])));
+    const corr = Object.keys(c.corredores || {});
+    return [
+        { name: "Corredor por operador", aoa: [["Trimestre", "Operador", "Viajeros", "Plazas ofertadas", "Viajeros-km", "Plazas-km", "Tren-km"], ...filas] },
+        { name: "Ingresos del corredor", aoa: [["Trimestre", "Ingresos por venta de billetes (€)"], ...c.trimestres.map((t, i) => [t, c.ingresos[i]]).filter(f => f[1] != null)] },
+        { name: "Viajeros por corredor", aoa: [["Trimestre", ...corr], ...c.trimestres.map((t, i) => [t, ...corr.map(k => c.corredores[k][i])])] },
+    ];
+}
+
+async function dlTrenPrecio() {
+    const P = (await cargarTren()).cnmc_precio, emp = Object.keys(P.empresas);
+    return [{ name: "Precio Madrid-Málaga", aoa: [["Mes", ...emp.map(e => (TREN_PRECIO[e]?.n || e) + " (€)")],
+        ...P.meses.map((mm, i) => [mm, ...emp.map(e => P.empresas[e][i])])] }];
+}
+
+async function dlTrenMinisterio() {
+    const m = (await cargarTren()).mitma;
+    const tabla = (obj, cab) => {
+        const ys = [...new Set(Object.values(obj).flatMap(o => Object.keys(o)))].sort();
+        return [["Año", ...cab], ...ys.map(y => [y, ...Object.keys(obj).map(k => obj[k][y] ?? null)])];
+    };
+    return [
+        { name: "Madrid-Málaga", aoa: tabla({ od: m.od_madrid_malaga }, ["Viajeros Madrid-Málaga"]) },
+        { name: "Málaga LD y MD", aoa: tabla({ ld: m.malaga_ld, md: m.malaga_md }, ["Larga Distancia y AVE", "Media Distancia"]) },
+        { name: "Cercanías por núcleo", aoa: tabla(m.cercanias_nucleos, Object.keys(m.cercanias_nucleos)) },
+        { name: "Cercanías por municipio", aoa: tabla(m.cercanias_municipios, Object.keys(m.cercanias_municipios)) },
+    ];
+}
+
+async function dlTrenRenfe() {
+    const r = (await cargarTren()).renfe2018;
+    return [
+        { name: "Estaciones", aoa: [["Estación", "Suben", "Bajan"], ...r.estaciones.map(e => [e.n, e.subidos, e.bajados])] },
+        { name: "Franjas", aoa: [["Franja", "Todas", ...r.estaciones.map(e => e.n)],
+            ...r.franjas.map((f, i) => [f, r.total[i], ...r.estaciones.map(e => e.franjas[i])])] },
+    ];
 }
 
 // Primeros mercados según la nota de prensa mensual de AENA (data/aena_agp.json)
@@ -4451,7 +4844,7 @@ async function renderEconPresion() {
 }
 
 // ─── TABS ─────────────────────────────────────────────────────────────────
-const LOADED = { airport: false, origen: false, econ: false, weather: false, rta: false };
+const LOADED = { airport: false, origen: false, econ: false, weather: false, rta: false, tren: false };
 document.getElementById("tabs").addEventListener("click", e => {
     const btn = e.target.closest("button");
     if (!btn) return;
@@ -4466,6 +4859,7 @@ document.getElementById("tabs").addEventListener("click", e => {
     if (view === "origen"  && !LOADED.origen)  { loadOrigen();  LOADED.origen  = true; }
     if (view === "econ"    && !LOADED.econ)    { loadEcon();    LOADED.econ    = true; }
     if (view === "rta"     && !LOADED.rta)     { loadRTA();     LOADED.rta     = true; }
+    if (view === "tren"    && !LOADED.tren)    { loadTren();    LOADED.tren    = true; }
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -5625,7 +6019,19 @@ const FUENTES_GRAFICAS = {
   "chAirportPax": [["Aena · Estadísticas de tráfico", "https://www.aena.es/es/estadisticas/informes-mensuales.html"]],
   "chAirportOps": [["Aena · Estadísticas de tráfico", "https://www.aena.es/es/estadisticas/informes-mensuales.html"]],
   "chAirportRoutes": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
-  "chAirportTop10": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]]
+  "chAirportTop10": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chTrenViajeros": [["CNMC · Indicadores trimestrales del transporte ferroviario de viajeros", "https://catalogodatos.cnmc.es/dataset/ds_24406_1"]],
+  "chTrenOferta": [["CNMC · Indicadores trimestrales del transporte ferroviario de viajeros", "https://catalogodatos.cnmc.es/dataset/ds_24406_1"]],
+  "chTrenAprov": [["CNMC · Indicadores trimestrales del transporte ferroviario de viajeros", "https://catalogodatos.cnmc.es/dataset/ds_24406_1"]],
+  "chTrenIngresos": [["CNMC · Indicadores trimestrales del transporte ferroviario de viajeros", "https://catalogodatos.cnmc.es/dataset/ds_24406_1"]],
+  "chTrenCorredores": [["CNMC · Indicadores trimestrales del transporte ferroviario de viajeros", "https://catalogodatos.cnmc.es/dataset/ds_24406_1"]],
+  "chTrenPrecio": [["CNMC · Indicador del precio medio mensual por trayecto", "https://catalogodatos.cnmc.es/dataset/ds_24410_1"]],
+  "chTrenOD": [["Ministerio de Transportes · Estadísticas del sector empresarial ferroviario", "https://www.transportes.gob.es/transporte-terrestre/estadistica-estudios/informacion-estadistica/estadisticas-del-sector-empresarial-ferroviario-operacion-estadistica-8259-del-plan-estadistico-nacional-2021-2024"]],
+  "chTrenMalaga": [["Ministerio de Transportes · Estadísticas del sector empresarial ferroviario", "https://www.transportes.gob.es/transporte-terrestre/estadistica-estudios/informacion-estadistica/estadisticas-del-sector-empresarial-ferroviario-operacion-estadistica-8259-del-plan-estadistico-nacional-2021-2024"]],
+  "chTrenCerc": [["Ministerio de Transportes · Estadísticas del sector empresarial ferroviario", "https://www.transportes.gob.es/transporte-terrestre/estadistica-estudios/informacion-estadistica/estadisticas-del-sector-empresarial-ferroviario-operacion-estadistica-8259-del-plan-estadistico-nacional-2021-2024"]],
+  "chTrenCercMun": [["Ministerio de Transportes · Estadísticas del sector empresarial ferroviario", "https://www.transportes.gob.es/transporte-terrestre/estadistica-estudios/informacion-estadistica/estadisticas-del-sector-empresarial-ferroviario-operacion-estadistica-8259-del-plan-estadistico-nacional-2021-2024"]],
+  "chTrenEstaciones": [["Renfe Data · Volumen de viajeros por franja horaria (Málaga)", "https://data.renfe.com/dataset/volumen-de-viajeros-por-franja-horaria-malaga"]],
+  "chTrenFranjas": [["Renfe Data · Volumen de viajeros por franja horaria (Málaga)", "https://data.renfe.com/dataset/volumen-de-viajeros-por-franja-horaria-malaga"]]
 };
 // ─── FUENTE BAJO CADA GRÁFICA ───────────────────────────────────────────────
 // Añade «Fuente: …» con enlace debajo de las gráficas que no la llevan ya.
@@ -5657,6 +6063,7 @@ const FUENTES_GRAFICAS = {
         comp:    ["Demanda", "Comparativa de alojamientos", "Hoteles, apartamentos y plataformas en las mismas gráficas: pernoctaciones, viajeros, ocupación, estancia y empleo.", "INE · EOH, EOAP y OAT"],
         origen:  ["Demanda", "Nacionalidades", "De dónde vienen los turistas que se alojan en Marbella y cómo evoluciona cada mercado.", "INE · Turismo Costa del Sol · FRONTUR"],
         airport: ["Demanda", "Aeropuerto de Málaga", "Pasajeros, operaciones, mercados emisores y rutas del aeropuerto de Málaga-Costa del Sol.", "AENA"],
+        tren:    ["Demanda", "Tren", "Alta velocidad Madrid-Málaga por operador, precio del billete, Larga y Media Distancia y Cercanías de Málaga.", "CNMC · Transportes · Renfe"],
         econ:    ["Contexto", "Economía", "Tipos de cambio, estacionalidad, presión turística y gasto medio del turista internacional.", "INE · BCE · EGATUR"],
         weather: ["Contexto", "Clima", "Tiempo actual, previsión a 7 días, clima histórico y precipitación mensual de Marbella.", "Open-Meteo"],
         table:   ["Datos", "Descargas", "Cada conjunto de datos del observatorio, listo para descargar en Excel o CSV.", "Todas las fuentes"],
@@ -5671,7 +6078,7 @@ const FUENTES_GRAFICAS = {
     }
     // Enlaces directos: #hoteles, #aeropuerto…
     const SLUG = { eoh:"hoteles", eoap:"apartamentos", oat:"plataformas", rta:"viviendas-turisticas", comp:"comparativa",
-                   origen:"nacionalidades", airport:"aeropuerto", econ:"economia", weather:"clima", table:"descargas" };
+                   origen:"nacionalidades", airport:"aeropuerto", tren:"tren", econ:"economia", weather:"clima", table:"descargas" };
     const VIEW = Object.fromEntries(Object.entries(SLUG).map(([v, s]) => [s, v]));
     // Las gráficas se dibujan antes de que llegue la fuente Inter: al cargarla se vuelven a medir
     function remedir() { if (window.Chart && Chart.instances) Object.values(Chart.instances).forEach(c => { try { c.resize(); c.update("none"); } catch (_) {} }); }

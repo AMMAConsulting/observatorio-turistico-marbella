@@ -1,0 +1,51 @@
+name: Actualizar tren (CNMC, Ministerio, Renfe)
+
+# Descarga los datos ferroviarios de Málaga y los guarda en
+# data/ferrocarril.json, que lee la pestaña «Tren»:
+#  - CNMC Data: corredor AV Madrid-Málaga/Granada por operador (trimestral) y
+#    precio medio Madrid-Málaga (mensual).
+#  - Ministerio de Transportes: series anuales (Madrid-Málaga, Larga y Media
+#    Distancia en Málaga, Cercanías por núcleo y municipio).
+#  - Renfe Data: Cercanías Málaga por estación y franja (2018, fijo).
+# Ninguna de las tres admite CORS, por eso no se consultan desde el navegador.
+
+on:
+  schedule:
+    # La CNMC publica sin fecha fija (trimestral, con varios meses de retraso)
+    # y el Ministerio una vez al año: basta con mirar cada lunes. Sin
+    # novedades no hay commit.
+    - cron: "20 6 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias
+        run: pip install openpyxl
+
+      - name: Descargar datos ferroviarios
+        run: python scripts/fetch_ferrocarril.py data/ferrocarril.json
+
+      - name: Commit si hay cambios
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ferrocarril.json
+          # «actualizado» cambia siempre: solo cuenta si cambia algo más.
+          if git diff --cached -U0 | grep -E '^[+-] ' | grep -vq '"actualizado"'; then
+            git commit -m "data: tren (CNMC, Ministerio de Transportes, Renfe)"
+            git pull --rebase
+            git push
+          else
+            echo "Sin datos nuevos."
+          fi

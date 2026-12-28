@@ -1420,7 +1420,7 @@ section h2::before { background: #1ADEB1; }
     <div class="airport-note">
       <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><b>Registro de Turismo de Andalucía (RTA)</b> · Inventario oficial de Viviendas de Uso Turístico (VUT) en Marbella. Toda VUT en Andalucía debe estar inscrita; el dashboard cuenta el stock vivo y las altas por año a partir del <a href="https://www.juntadeandalucia.es/organismos/turismoyandaluciaexterior/areas/registro-turismo/open-rta.html" target="_blank">volcado oficial OpenRTA</a> (la Junta lo publica a diario y este observatorio lo refresca automáticamente cada madrugada vía GitHub Actions — el pie de esta pestaña indica la fecha del dato).
       <br><br>
-      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2.5v15L9 18l6 2.5 6-2.5v-15L15 5.5 9 3z"/><path d="M9 3v15M15 5.5v15"/></svg><b><a href="https://josehino.github.io/observatorio-turistico-marbella/mapa-vut/" target="_blank">Mapa interactivo de VUT</a></b> · Todas las viviendas geolocalizadas sobre el mapa de Marbella, con filtros por plazas, habitaciones, año de alta, modalidad, barrio y código postal, ficha individual de cada vivienda (dirección, catastro, Street View) y exportación a CSV.
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2.5v15L9 18l6 2.5 6-2.5v-15L15 5.5 9 3z"/><path d="M9 3v15M15 5.5v15"/></svg><b><a href="https://ammaconsulting.github.io/observatorio-turistico-marbella/mapa-vut/" target="_blank">Mapa interactivo de VUT</a></b> · Todas las viviendas geolocalizadas sobre el mapa de Marbella, con filtros por plazas, habitaciones, año de alta, modalidad, barrio y código postal, ficha individual de cada vivienda (dirección, catastro, Street View) y exportación a CSV.
     </div>
     <div id="rta-estado" class="legend-note" style="margin:0 0 14px;color:var(--accent)">Cargando RTA…</div>
     <div id="kpis-rta" class="grid"></div>
@@ -1630,7 +1630,7 @@ section h2::before { background: #1ADEB1; }
     <section>
       <h2>Población de Marbella por nacionalidad <span class="pill">INE · 1 de enero de cada año</span></h2>
       <div class="chart-wrap"><canvas id="chMblPoblacion"></canvas></div>
-      <p class="legend-note">Residentes de nacionalidad española y extranjera. Datos del <a href="https://josehino.github.io/observatorio-economico-marbella/" target="_blank" rel="noopener">Observatorio Económico de Marbella</a>, que los recoge en cuanto cada fuente publica.</p>
+      <p class="legend-note">Residentes de nacionalidad española y extranjera. Datos del <a href="https://ammaconsulting.github.io/observatorio-economico-marbella/" target="_blank" rel="noopener">Observatorio Económico de Marbella</a>, que los recoge en cuanto cada fuente publica.</p>
     </section>
   </div>
 
@@ -1638,7 +1638,7 @@ section h2::before { background: #1ADEB1; }
     <section class="mapa-vut-sec">
       <h2>Mapa de calor de las viviendas turísticas <span class="pill">RTA · actualización diaria</span></h2>
       <p class="legend-note" style="border:0;margin:0 0 12px;padding:0">Cada vivienda inscrita en el Registro de Turismo de Andalucía, situada en su edificio. Usa los filtros del mapa por zona, plazas o año de alta; al acercarte puedes abrir la ficha de cada vivienda o la vista 3D del edificio.
-        <a href="https://josehino.github.io/mapa-vut-marbella/" target="_blank" rel="noopener">Abrir el mapa a pantalla completa</a>.</p>
+        <a href="https://ammaconsulting.github.io/mapa-vut-marbella/" target="_blank" rel="noopener">Abrir el mapa a pantalla completa</a>.</p>
       <div class="mapa-vut-wrap"><iframe id="mapa-vut-frame" title="Mapa de calor de las viviendas turísticas de Marbella" loading="lazy" allow="fullscreen"></iframe></div>
     </section>
   </div>
@@ -1700,7 +1700,7 @@ section h2::before { background: #1ADEB1; }
     <section>
       <h2>Lluvia mensual en la presa <span class="pill">Red Hidrosur · pluviómetro 016P01 · últimos 36 meses</span></h2>
       <div class="chart-wrap"><canvas id="chEmbalseLluvia"></canvas></div>
-      <p class="legend-note">Litros por m² recogidos cada mes en el pluviómetro de la presa. Datos del <a href="https://josehino.github.io/observatorio-hidrico-concepcion/" target="_blank" rel="noopener">Observatorio hídrico de La Concepción</a>, que se actualiza cada 15 minutos.</p>
+      <p class="legend-note">Litros por m² recogidos cada mes en el pluviómetro de la presa. Datos del <a href="https://ammaconsulting.github.io/observatorio-hidrico-concepcion/" target="_blank" rel="noopener">Observatorio hídrico de La Concepción</a>, que se actualiza cada 15 minutos.</p>
     </section>
   </div>
 
@@ -1972,9 +1972,9 @@ const API    = "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/";
 const STATUS = document.getElementById("status");
 // useGrouping:"always" es imprescindible: el locale es-ES por defecto NO separa
 // los millares en números de 4 cifras (5915 → "5915" en vez de "5.915").
-// En la copia publicada en AMMAConsulting los robots de datos están apagados: los JSON se leen de la web de JoseHino.
+// En AMMAConsulting los JSON se leen siempre del repo principal (vale también para la copia corta /turismo/).
 const DATA_BASE = /ammaconsulting\.github\.io$/i.test(location.hostname)
-    ? "https://josehino.github.io/observatorio-turistico-marbella/data/" : "data/";
+    ? "https://ammaconsulting.github.io/observatorio-turistico-marbella/data/" : "data/";
 const fmt    = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2, useGrouping: "always" });
 const fmt0   = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const MESES  = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
@@ -4438,9 +4438,9 @@ async function loadHistoricalWeather() {
 // Pestañas añadidas el 15-12-2026. Leen en vivo los datos de los otros
 // observatorios (GitHub Pages sirve con CORS abierto), así están siempre al día.
 // ═══════════════════════════════════════════════════════════════════════════
-const OBS_HIDRICO   = "https://josehino.github.io/observatorio-hidrico-concepcion/data/data.js";
-const OBS_ECONOMICO = "https://josehino.github.io/observatorio-economico-marbella/data/";
-const MAPA_VUT_URL  = "https://josehino.github.io/mapa-vut-marbella/";
+const OBS_HIDRICO   = "https://ammaconsulting.github.io/observatorio-hidrico-concepcion/data/data.js";
+const OBS_ECONOMICO = "https://ammaconsulting.github.io/observatorio-economico-marbella/data/";
+const MAPA_VUT_URL  = "https://ammaconsulting.github.io/mapa-vut-marbella/";
 const MESES_CORTOS  = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const kpiHTML = k => `<div class="kpi${k.cls || ""}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub || ""}</div></div>`;
 const varPct = (a, b) => (a == null || !b) ? "" : `${a >= b ? "+" : ""}${fmt1.format((a / b - 1) * 100)} %`;
@@ -4632,8 +4632,8 @@ async function loadEcon() {
 // lo regenera cada semana, de modo que la pestaña carga al instante y sin CORS.
 const RTA_SNAPSHOT_URLS = [
     DATA_BASE + "rta_vut_marbella.json",                                             // junto al HTML (GitHub Pages / servidor local)
-    "https://josehino.github.io/observatorio-turistico-marbella/data/rta_vut_marbella.json",  // fallback si el HTML se abre en local (file://)
-    "https://josehino.github.io/observatorio-turistico-marbella/data/rta_vut_marbella.json", // URL antigua (transición)
+    "https://ammaconsulting.github.io/observatorio-turistico-marbella/data/rta_vut_marbella.json",  // fallback si el HTML se abre en local (file://)
+    "https://ammaconsulting.github.io/observatorio-turistico-marbella/data/rta_vut_marbella.json", // URL antigua (transición)
 ];
 
 async function loadRTA() {
@@ -5870,7 +5870,7 @@ function initChatbot() {
 const IA_WORKER = "https://observatorio-turismo-informes.josemariahf612.workers.dev";
 const IA_MESES_URLS = [
     "data/ia/meses.json",
-    "https://josehino.github.io/observatorio-turistico-marbella/data/ia/meses.json", // si el HTML se abre en local (file://)
+    "https://ammaconsulting.github.io/observatorio-turistico-marbella/data/ia/meses.json", // si el HTML se abre en local (file://)
 ];
 const MESES_LARGOS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const IA = { modo: "informe", texto: "", fecha: null, running: false, meses: null, rafPending: false };
@@ -6076,7 +6076,7 @@ function iaDescargar(blob, nombre) {
 // en párrafos de Word con los mismos estilos y numeraciones que usa DocAMMA.
 const AMMA_PLANTILLA_URLS = [
     "plantillas/informe-tecnico-amma.docx",
-    "https://josehino.github.io/observatorio-turistico-marbella/plantillas/informe-tecnico-amma.docx",
+    "https://ammaconsulting.github.io/observatorio-turistico-marbella/plantillas/informe-tecnico-amma.docx",
 ];
 const AMMA = { numTitulos: 900, numVineta: 3, numNumerada: 22, ancho: 8789 }; // ancho útil 15,5 cm en dxa
 
